@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dofus 3 - Client Patch</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0a0b0e;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #vid {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #vid.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #gate {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #141720 0%, #090a0d 75%);
+    }
+    #gate.hidden {
+      display: none;
+    }
+    #enter-btn {
+      padding: 16px 46px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #f3f5f8;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    #enter-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+    #enter-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <video id="vid" src="patch.mp4" loop playsinline preload="auto"></video>
+
+  <div id="gate">
+    <button id="enter-btn" type="button">Entrer</button>
+  </div>
+
+  <script>
+    const vid = document.getElementById("vid");
+    const gate = document.getElementById("gate");
+    const enterBtn = document.getElementById("enter-btn");
+
+    function start() {
+      gate.classList.add("hidden");
+      vid.classList.add("active");
+      vid.muted = false;
+      vid.volume = 1.0;
+      vid.play().catch(() => {
+        vid.controls = true;
+      });
+    }
+
+    enterBtn.addEventListener("click", start);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") start();
+    }, { once: true });
+  </script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29a4b338cbca40b58fc3b27dc2700a31"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
